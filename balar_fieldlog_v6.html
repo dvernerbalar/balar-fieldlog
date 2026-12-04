@@ -744,9 +744,9 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
             </div>
           </div>
           <div id="narrative-posted-view" style="display:none;">
-            <div class="card posted" style="border-left:4px solid #1a5e35;">
+            <div class="card posted">
               <div class="posted-badge" style="background:#d1f2eb;color:#1a5e35;margin-bottom:8px;">&#10003; Daily Narrative</div>
-              <div id="narrative-summary" style="font-size:13px;color:#333;line-height:1.6;"></div>
+              <div id="narrative-summary" style="font-size:14px;color:#333;line-height:1.6;white-space:pre-wrap;word-wrap:break-word;"></div>
             </div>
           </div>
         </div>
@@ -5513,6 +5513,20 @@ function p2_refreshStatusBanner() {
   }
 }
 
+// 2026-12-04: the read-only narrative panel (shown on approved reports) was
+// never filled, so an approved report showed an empty card.  Fill it from the
+// textarea (restored from the sheet), falling back to dailyHeader.  textContent
+// + pre-wrap keeps line breaks without injecting HTML.  Writes only on change
+// (v6Refresh polls this).
+function _flFillNarrativeSummary(){
+  var ns=document.getElementById('narrative-summary');
+  if(!ns) return;
+  var ta=document.getElementById('daily-narrative');
+  var t=(ta&&ta.value.trim())?ta.value.trim():String((dailyHeader&&dailyHeader.narrative)||'').trim();
+  if(!t) t='(No narrative saved)';
+  if(ns.textContent!==t) ns.textContent=t;
+}
+
 function p2_applyLockUI(){
   var L=(p2_currentReportStatus==='approved');
   var P=(p2_currentReportStatus==='pending');
@@ -5539,6 +5553,7 @@ function p2_applyLockUI(){
   var nfv=document.getElementById('narrative-form-view'),npv=document.getElementById('narrative-posted-view');
   if(nfv) nfv.style.display=L?'none':'block';
   if(npv) npv.style.display=L?'block':'none';
+  if(L) _flFillNarrativeSummary();
   var narrativeTA=document.getElementById('daily-narrative');
   if(narrativeTA){narrativeTA.disabled=P;narrativeTA.style.opacity=P?'0.7':'1';}
   // The textarea was disabled on pending but its Save button was not, leaving a
@@ -5862,6 +5877,7 @@ function _flSyncTitle(n){ return 'Waiting on ' + n + (n === 1 ? ' entry' : ' ent
 function _v6Set(el, prop, val){ if(el && el[prop] !== val) el[prop] = val; }
 
 function v6Refresh(){
+  try{ _flFillNarrativeSummary(); }catch(e){}
   var h = dailyHeader;
   var pv = document.getElementById('header-posted-view');
   var posted = !!(h && h.project && h.date && pv && pv.style.display !== 'none');
