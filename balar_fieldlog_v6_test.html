@@ -373,6 +373,16 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
 .sec-body .card{border:none;box-shadow:none;background:transparent;border-radius:0;padding:10px 2px 0;margin-bottom:0;}
 .sec-body .posted-badge{display:none;}
 .sec-body .btn-edit-header{margin-left:auto;}
+/* Tap a saved summary to edit it (2026-12-15) */
+.v6-tapbox{position:relative;padding:10px 36px 10px 12px;border:1px solid #e0e5ea;border-radius:10px;background:#f8fafc;margin-bottom:8px;line-height:1.45;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.v6-tapbox:active{background:#eef1f4;}
+.v6-tapbox:focus-visible{outline:2px solid #2f6fd6;outline-offset:2px;}
+.v6-chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);line-height:0;}
+.v6-taphint{font-size:12px;color:#5c6875;text-align:right;margin:-4px 0 0;}
+.v6-kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:1px 0;}
+.v6-kv span:first-child{color:#555;}
+.v6-locked .v6-chev,.v6-locked .v6-taphint{display:none;}
+.v6-locked .v6-tapbox{cursor:default;padding-right:12px;}
 .sec-body > div[id^="fl-secwarn-"]{margin-top:10px !important;}
 .sec-body .entries-header{justify-content:flex-end;margin:10px 0 10px;}
 .v6-bottom{margin-top:18px;}
@@ -530,7 +540,6 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
         <div class="card posted">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div class="posted-badge">&#10003; Day Type Saved</div>
-            <button class="btn-edit-header" onclick="editDayType()">Edit</button>
           </div>
           <div id="daytype-summary" style="font-size:13px;color:#333;margin-top:8px;"></div>
         </div>
@@ -557,7 +566,6 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
         <div class="card posted" id="conditions-posted-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div class="posted-badge">✓ Conditions Saved</div>
-            <button class="btn-edit-header" onclick="editConditions()">Edit</button>
           </div>
           <div id="conditions-summary" style="font-size:13px;color:#333;margin-top:8px;"></div>
         </div>
@@ -589,7 +597,6 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
         <div class="card posted">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <div class="posted-badge">✓ Checklist Saved</div>
-            <button class="btn-edit-header" onclick="editChecklist()">Edit</button>
           </div>
           <div id="checklist-summary" style="font-size:13px;color:#333;"></div>
         </div>
@@ -621,7 +628,6 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
           <div class="card posted">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <div class="posted-badge">&#10003; Equipment Saved</div>
-              <button class="btn-edit-header" onclick="editEquipment()">Edit</button>
             </div>
             <div id="eq-summary" style="font-size:13px;color:#333;line-height:1.8;"></div>
           </div>
@@ -654,7 +660,6 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
           <div class="card posted">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <div class="posted-badge">&#10003; Workforce Saved</div>
-              <button class="btn-edit-header" onclick="editWorkforce()">Edit</button>
             </div>
             <div id="wf-summary" style="font-size:13px;color:#333;line-height:1.8;"></div>
           </div>
@@ -1375,7 +1380,7 @@ function saveConditions(){
     if(ok !== true) return;   // failure keeps the form open with its Retry panel
     document.getElementById('conditions-form-view').style.display='none';
     document.getElementById('conditions-posted-view').style.display='block';
-    document.getElementById('conditions-summary').textContent = weather + ' · ' + temp + '°F';
+    document.getElementById('conditions-summary').innerHTML = _v6CondHtml(weather, temp);
     try{ _flRenderHeaderSummary(dailyHeader); }catch(e){}
   });
 }
@@ -1410,7 +1415,7 @@ function _flDayTypeShow(h){
   var _c = document.getElementById('daytype-cancel'); if(_c) _c.style.display = 'none';
   var _e = document.getElementById('daytype-error'); if(_e) _e.style.display = 'none';
   if(v){
-    document.getElementById('daytype-summary').textContent = v;
+    document.getElementById('daytype-summary').innerHTML = _v6TapBox('<div style="font-size:15px;font-weight:600;">'+_wfEsc(v)+'</div>', 'editDayType()', 'Edit day type')+_v6TapHint();
     f.style.display = 'none'; p.style.display = 'block';
   } else {
     _flSetDayTypeSelect('day-type', '');
@@ -1450,9 +1455,8 @@ function saveChecklist(){
   .then(function(ok){
     if(_chkBtn){ _chkBtn.disabled=false; _chkBtn.innerHTML=_chkLbl; }
     if(ok !== true) return;
-    var checked = checks.length > 0 ? checks.join(', ') : 'No items checked';
     var summaryEl = document.getElementById('checklist-summary');
-    if(summaryEl) summaryEl.textContent = checked;
+    if(summaryEl) summaryEl.innerHTML = _v6CheckHtml(checks, dailyHeader.allChecklistItems);
     document.getElementById('checklist-form-view').style.display = 'none';
     document.getElementById('checklist-posted-view').style.display = 'block';
     try{ _flRenderHeaderSummary(dailyHeader); }catch(e){}
@@ -1876,6 +1880,29 @@ function _flWfSummary(list){
   return order.map(function(k){ return by[k].name+': '+by[k].items.map(function(w){ return w.classification+' '+w.count; }).join(', '); }).join(' · ');
 }
 // Saved (condensed) card views, 2026-10-15: a list of rows, not a sentence.
+var V6_CHEV = '<svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="#8d9fb5" stroke-width="2"/></svg>';
+// A saved summary you tap to edit (2026-12-15).  onclickJs runs on tap or Enter.
+function _v6TapBox(inner, onclickJs, label, attrs){
+  return '<div class="v6-tapbox" role="button" tabindex="0" aria-label="'+_wfEsc(label)+'" '+(attrs||'')+
+         ' onclick="'+onclickJs+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}">'+
+         inner+'<span class="v6-chev">'+V6_CHEV+'</span></div>';
+}
+function _v6TapHint(t){ return '<div class="v6-taphint">'+(t||'Tap to edit')+'</div>'; }
+function _v6Kv(k, v){ return '<div class="v6-kv"><span>'+_wfEsc(k)+'</span><span>'+_wfEsc(v)+'</span></div>'; }
+function _v6CondHtml(w, t){ return _v6TapBox(_v6Kv('Weather', w)+_v6Kv('Temperature', t+'°F'), 'editConditions()', 'Edit conditions')+_v6TapHint(); }
+function _v6CheckHtml(checks, all){
+  checks = checks || []; var n = (all && all.length) || CHECKLIST_ITEMS.length;
+  var CK = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex-shrink:0"><path d="M2.5 7.5l3 3 6-6.5" fill="none" stroke="#1e6b3a" stroke-width="2"/></svg>';
+  var rows = checks.length ? checks.map(function(c){ return '<div style="display:flex;align-items:center;gap:8px;font-size:14px;padding:1px 0;">'+CK+_wfEsc(c)+'</div>'; }).join('')
+                           : '<span style="color:#888;font-style:italic;font-size:14px;">No items checked</span>';
+  return '<div style="font-size:13px;color:#555;margin-bottom:6px;">'+checks.length+' of '+n+' checked</div>'+_v6TapBox(rows, 'editChecklist()', 'Edit checklist')+_v6TapHint();
+}
+// Saved Workforce: tapping a company opens the card on that company.
+function _wfOpenCo(name){
+  editWorkforce();
+  if(!dailyHeader || (typeof p2_checkLock==='function' && p2_checkLock())) return;
+  _wfOpen = name; _wfRender();
+}
 function _flSavedBox(inner){
   return '<div style="padding:9px 12px;border:1px solid #e0e5ea;border-radius:8px;background:#f8fafc;margin-bottom:8px;line-height:1.45;">'+inner+'</div>';
 }
@@ -1883,18 +1910,18 @@ function _flEqSavedHtml(list){
   if(typeof list==='string'){ try{ list=JSON.parse(list); }catch(e){ list=[]; } }
   list = list || [];
   if(!list.length) return '';
-  if(list.length===1 && list[0].name==='None') return '<span style="color:#888;font-style:italic;">None on site today</span>';
+  if(list.length===1 && list[0].name==='None') return _v6TapBox('<span style="color:#888;font-style:italic;">None on site today</span>', 'editEquipment()', 'Edit equipment')+_v6TapHint();
   var tot = 0; list.forEach(function(e){ tot += (parseInt(e.count)||0); });
   var rows = list.map(function(e){
     return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:2px 0;"><span>'+_wfEsc(e.name)+'</span><strong>'+(parseInt(e.count)||0)+'</strong></div>';
   }).join('');
-  return '<div style="display:flex;justify-content:space-between;font-size:13px;color:#555;margin-bottom:6px;"><span>'+list.length+' type'+(list.length===1?'':'s')+'</span><span>Total <strong>'+tot+'</strong></span></div>'+_flSavedBox(rows);
+  return '<div style="display:flex;justify-content:space-between;font-size:13px;color:#555;margin-bottom:6px;"><span>'+list.length+' type'+(list.length===1?'':'s')+'</span><span>Total <strong>'+tot+'</strong></span></div>'+_v6TapBox(rows, 'editEquipment()', 'Edit equipment')+_v6TapHint();
 }
 function _flWfSavedHtml(list){
   if(typeof list==='string'){ try{ list=JSON.parse(list); }catch(e){ list=[]; } }
   list = list || [];
   if(!list.length) return '';
-  if(list.length===1 && list[0].classification==='None') return '<span style="color:#888;font-style:italic;">None on site today</span>';
+  if(list.length===1 && list[0].classification==='None') return _v6TapBox('<span style="color:#888;font-style:italic;">None on site today</span>', 'editWorkforce()', 'Edit workforce')+_v6TapHint();
   var order=[], by={}, prime=_wfPrime(), tot=0;
   list.forEach(function(w){
     var c=String(w.company||'').trim()||prime, k=_wfNorm(c);
@@ -1907,9 +1934,10 @@ function _flWfSavedHtml(list){
     var rows = g.items.map(function(w){
       return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#555;padding:1px 0;"><span>'+_wfEsc(w.classification)+'</span><span>'+(parseInt(w.count)||0)+'</span></div>';
     }).join('');
-    h += _flSavedBox('<div style="font-weight:600;font-size:15px;margin-bottom:3px;">'+_wfEsc(g.name)+' <span style="font-weight:500;font-size:12px;color:#777;">'+role+' · '+g.sub+'</span></div>'+rows);
+    h += _v6TapBox('<div style="font-weight:600;font-size:15px;margin-bottom:3px;">'+_wfEsc(g.name)+' <span style="font-weight:500;font-size:12px;color:#777;">'+role+' · '+g.sub+'</span></div>'+rows,
+                   '_wfOpenCo(this.dataset.co)', 'Edit '+g.name, 'data-co="'+_wfEsc(g.name)+'"');
   });
-  return h;
+  return h + _v6TapHint('Tap a company to edit it');
 }
 // Short header card line: "7 on site, 2 types" / "18 on site, 3 companies".
 function _flResCountLine(kind, list){
@@ -1934,7 +1962,7 @@ function _wfRender(){
   var groups = _wfGroups(); _wfGroupsCache = groups;
   var openK = _wfOpen===null ? null : _wfNorm(_wfOpen);
   if(openK===null && !workforceItems.length && !_wfExtra.length) openK = _wfNorm(_wfPrime());   // nothing yet: open the prime
-  var tot = _wfTotal();
+  var tot = _wfTotal(), _wfClosedShown = false;
   var h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:#555;"><span>Companies on site</span><span>Total <strong>'+tot+'</strong></span></div>';
   groups.forEach(function(g,gi){
     var sub = 0; g.idx.forEach(function(i){ sub += (parseInt(workforceItems[i].count)||0); });
@@ -1965,13 +1993,15 @@ function _wfRender(){
         : '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;"><span style="color:#1e6b3a;">&#10003; All changes saved</span><button type="button" onclick="_wfBlockDone()" style="border:none;background:none;color:#1b2d42;font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 0;">Close</button></div>';
       h += '</div>';
     } else {
-      var detail = g.idx.length ? g.idx.map(function(i){ return _wfEsc(workforceItems[i].classification)+' '+(parseInt(workforceItems[i].count)||0); }).join(', ') : '<span style="color:#aaa;">No trades yet</span>';
-      h += '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:9px 12px;border:1px solid #e0e5ea;border-radius:8px;background:#f8fafc;margin-bottom:8px;">'+
-           '<div><div style="font-weight:600;font-size:15px;">'+_wfEsc(g.name)+' <span style="font-weight:500;font-size:12px;color:#777;">'+role+' · '+sub+'</span>'+tag+'</div>'+
-           '<div style="font-size:13px;color:#555;margin-top:2px;">'+detail+'</div></div>'+
-           '<button type="button" onclick="_wfEdit('+gi+')" style="border:none;background:none;color:#1565c0;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;">Edit</button></div>';
+      var detail = g.idx.length
+        ? g.idx.map(function(i){ return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#555;padding:1px 0;"><span>'+_wfEsc(workforceItems[i].classification)+'</span><span>'+(parseInt(workforceItems[i].count)||0)+'</span></div>'; }).join('')
+        : '<span style="color:#aaa;font-size:13px;">No trades yet</span>';
+      _wfClosedShown = true;
+      h += _v6TapBox('<div style="font-weight:600;font-size:15px;margin-bottom:3px;">'+_wfEsc(g.name)+' <span style="font-weight:500;font-size:12px;color:#777;">'+role+' · '+sub+'</span>'+tag+'</div>'+detail,
+                     '_wfEdit('+gi+')', 'Edit '+g.name);
     }
   });
+  if(_wfClosedShown) h += _v6TapHint('Tap a company to edit it');
   if(_wfAddingSub){
     var have = {}; groups.forEach(function(g){ have[_wfNorm(g.name)] = 1; });
     var subs = _wfSubs().filter(function(s){ return !have[_wfNorm(s)]; });
@@ -3397,7 +3427,7 @@ function restoreHeader(h){
     var condSummary = document.getElementById('conditions-summary');
     if(condFormView) condFormView.style.display='none';
     if(condPostedView) condPostedView.style.display='block';
-    if(condSummary) condSummary.textContent = h.dailyWeather+' · '+h.dailyTemperature+'°F';
+    if(condSummary) condSummary.innerHTML = _v6CondHtml(h.dailyWeather, h.dailyTemperature);
     // Pre-fill form fields too
     var wEl=document.getElementById('weather');var tEl=document.getElementById('temperature');
     if(wEl)wEl.value=h.dailyWeather||'';
@@ -3418,7 +3448,7 @@ function restoreHeader(h){
   var clForm = document.getElementById('checklist-form-view');
   if(h.checklistSaved){
     var clSummary = document.getElementById('checklist-summary');
-    if(clSummary) clSummary.textContent = (h.checks && h.checks.length > 0) ? h.checks.join(', ') : 'No items checked';
+    if(clSummary) clSummary.innerHTML = _v6CheckHtml(h.checks, h.allChecklistItems);
     if(clPosted) clPosted.style.display='block';
     if(clForm) clForm.style.display='none';
   } else {
@@ -6377,6 +6407,7 @@ function _v6Set(el, prop, val){ if(el && el[prop] !== val) el[prop] = val; }
 
 function v6Refresh(){
   try{ _flFillNarrativeSummary(); }catch(e){}
+  try{ document.body.classList.toggle('v6-locked', !!_v6Locked()); }catch(e){}
   var h = dailyHeader;
   var pv = document.getElementById('header-posted-view');
   var posted = !!(h && h.project && h.date && pv && pv.style.display !== 'none');
