@@ -144,7 +144,7 @@ main{max-width:700px;margin:0 auto;padding:20px 16px;}
 .card.entry-card-form{border-left:4px solid var(--red);}
 .card.posted{border-left:4px solid var(--success);background:#f9fffc;}
 label{display:block;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#667;margin-bottom:5px;}
-input[type="text"],input[type="time"],input[type="date"],input[type="number"],select,textarea{width:100%;background:#f8fafc;border:1px solid #d0d7de;border-radius:7px;color:#222;font-family:'Barlow',sans-serif;font-size:15px;padding:10px 13px;outline:none;transition:border-color 0.2s;-webkit-appearance:none;box-sizing:border-box;min-height:44px;}
+input[type="text"],input[type="time"],input[type="date"],input[type="number"],select,textarea{width:100%;background:#f8fafc;border:1px solid #d0d7de;border-radius:7px;color:#222;font-family:'Barlow',sans-serif;font-size:16px;padding:10px 13px;outline:none;transition:border-color 0.2s;-webkit-appearance:none;box-sizing:border-box;min-height:44px;}
 input:focus,select:focus,textarea:focus{border-color:var(--red);background:#fff;box-shadow:0 0 0 3px rgba(155,28,46,0.08);}
 input:disabled,select:disabled{background:#eef0f3;color:#666;cursor:not-allowed;}
 textarea{resize:vertical;min-height:90px;}
@@ -165,7 +165,7 @@ textarea{resize:vertical;min-height:90px;}
 .item-row-remove{background:none;border:none;color:#ccc;cursor:pointer;font-size:16px;padding:0 4px;line-height:1;}
 .item-row-remove:hover{color:var(--red);}
 .add-item-row{display:flex;gap:8px;margin-bottom:8px;}
-.add-item-row select,.add-item-row input{font-size:14px;padding:9px 12px;}
+.add-item-row select,.add-item-row input{font-size:16px;padding:9px 12px;}
 .add-item-btn{background:var(--red);color:white;border:none;border-radius:7px;padding:9px 18px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;cursor:pointer;flex-shrink:0;}
 /* CHECKLIST */
 .checklist-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
@@ -212,7 +212,7 @@ textarea{resize:vertical;min-height:90px;}
 .modal-sub{font-size:12px;color:#999;margin-bottom:20px;}
 .modal-field{margin-bottom:14px;}
 .modal-field label{display:block;font-size:11px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;color:#667;margin-bottom:5px;}
-.modal-field input,.modal-field select{width:100%;padding:10px 13px;border:1px solid #d0d7de;border-radius:7px;font-family:'Barlow',sans-serif;font-size:15px;color:#222;background:#f8fafc;outline:none;-webkit-appearance:none;}
+.modal-field input,.modal-field select{width:100%;padding:10px 13px;border:1px solid #d0d7de;border-radius:7px;font-family:'Barlow',sans-serif;font-size:16px;color:#222;background:#f8fafc;outline:none;-webkit-appearance:none;}
 .modal-actions{display:flex;gap:10px;margin-top:20px;}
 .btn-cancel{flex:1;background:#f0f2f5;color:#555;border:1px solid #ddd;border-radius:7px;padding:12px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:1px;text-transform:uppercase;}
 .btn-primary{flex:2;background:var(--red);color:white;border:none;border-radius:7px;padding:12px;font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:background 0.2s;}
@@ -239,7 +239,7 @@ textarea{resize:vertical;min-height:90px;}
 .login-error{background:#fde8ea;border:1px solid #f5b7bc;color:var(--red);border-radius:6px;padding:10px 14px;font-size:13px;font-weight:600;margin-bottom:14px;display:none;}
 .login-field{margin-bottom:14px;text-align:left;}
 .login-field label{color:#555;font-size:12px;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:5px;display:block;}
-.login-field input{width:100%;padding:12px 14px;border:1px solid #d0d7de;border-radius:7px;font-family:'Barlow',sans-serif;font-size:15px;color:#222;background:#f8fafc;outline:none;}
+.login-field input{width:100%;padding:12px 14px;border:1px solid #d0d7de;border-radius:7px;font-family:'Barlow',sans-serif;font-size:16px;color:#222;background:#f8fafc;outline:none;}
 .btn-login{width:100%;background:var(--red);color:white;border:none;border-radius:8px;padding:14px;font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;}
 .btn-login:hover{background:var(--red-dark);}
 /* ── v6: pinned bar, collapsible sections, ready bar, pinned Generate bar (2026-10-15) ── */
@@ -289,6 +289,7 @@ textarea{resize:vertical;min-height:90px;}
    16px on every typing box, touch screens only, so desktop keeps its sizes (2026-10-21). */
 @media (pointer:coarse){
   input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea{font-size:16px !important;}
+  #cp-count{font-size:34px !important;padding:0 !important;}   /* count popup number (2026-12-15) */
 }
 /* Two-step Day Type picker (2026-10-22) */
 .fl-dt{display:flex;flex-direction:column;gap:8px;}
@@ -372,6 +373,16 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
 .sec-body .card{border:none;box-shadow:none;background:transparent;border-radius:0;padding:10px 2px 0;margin-bottom:0;}
 .sec-body .posted-badge{display:none;}
 .sec-body .btn-edit-header{margin-left:auto;}
+/* Tap a saved summary to edit it (2026-12-15) */
+.v6-tapbox{position:relative;padding:10px 36px 10px 12px;border:1px solid #e0e5ea;border-radius:10px;background:#f8fafc;margin-bottom:8px;line-height:1.45;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.v6-tapbox:active{background:#eef1f4;}
+.v6-tapbox:focus-visible{outline:2px solid #2f6fd6;outline-offset:2px;}
+.v6-chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);line-height:0;}
+.v6-taphint{font-size:12px;color:#5c6875;text-align:right;margin:-4px 0 0;}
+.v6-kv{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:1px 0;}
+.v6-kv span:first-child{color:#555;}
+.v6-locked .v6-chev,.v6-locked .v6-taphint{display:none;}
+.v6-locked .v6-tapbox{cursor:default;padding-right:12px;}
 .sec-body > div[id^="fl-secwarn-"]{margin-top:10px !important;}
 .sec-body .entries-header{justify-content:flex-end;margin:10px 0 10px;}
 .v6-bottom{margin-top:18px;}
@@ -396,13 +407,13 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
     <div class="login-error" id="setup-error" style="display:none;"></div>
     <div class="login-field">
       <label>Your Name</label>
-      <select id="setup-name" style="width:100%;padding:12px 14px;border:1px solid #d0d7de;border-radius:7px;font-family:'Barlow',sans-serif;font-size:15px;color:#222;background:#f8fafc;outline:none;-webkit-appearance:none;">
+      <select id="setup-name" style="width:100%;padding:12px 14px;border:1px solid #d0d7de;border-radius:7px;font-family:'Barlow',sans-serif;font-size:16px;color:#222;background:#f8fafc;outline:none;-webkit-appearance:none;">
         <option value="">Select your name...</option>
       </select>
     </div>
     <div class="login-field">
       <label>Access PIN</label>
-      <input type="password" inputmode="numeric" maxlength="4" id="setup-pin" placeholder="Enter 4-digit PIN" onkeydown="if(event.key==='Enter')attemptFirstLogin()" style="width:100%;padding:12px 14px;border:1px solid #d0d7de;border-radius:7px;font-family:'Barlow',sans-serif;font-size:15px;color:#222;background:#f8fafc;outline:none;letter-spacing:6px;">
+      <input type="password" inputmode="numeric" maxlength="4" id="setup-pin" placeholder="Enter 4-digit PIN" onkeydown="if(event.key==='Enter')attemptFirstLogin()" style="width:100%;padding:12px 14px;border:1px solid #d0d7de;border-radius:7px;font-family:'Barlow',sans-serif;font-size:16px;color:#222;background:#f8fafc;outline:none;letter-spacing:6px;">
     </div>
     <button class="btn-login" onclick="attemptFirstLogin()">Continue to FieldLog</button>
     <div style="font-size:11px;color:#bbb;margin-top:16px;">Balar Associates, Inc. &nbsp;·&nbsp; Authorized Personnel Only</div>
@@ -418,7 +429,7 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
     <div class="login-error" id="welcome-error" style="display:none;"></div>
     <div class="login-field">
       <label>Enter PIN to continue</label>
-      <input type="password" inputmode="numeric" maxlength="4" id="welcome-pin" placeholder="4-digit PIN" onkeydown="if(event.key==='Enter')attemptWelcomeLogin()" style="width:100%;padding:12px 14px;border:1px solid #d0d7de;border-radius:7px;font-family:'Barlow',sans-serif;font-size:15px;color:#222;background:#f8fafc;outline:none;letter-spacing:6px;">
+      <input type="password" inputmode="numeric" maxlength="4" id="welcome-pin" placeholder="4-digit PIN" onkeydown="if(event.key==='Enter')attemptWelcomeLogin()" style="width:100%;padding:12px 14px;border:1px solid #d0d7de;border-radius:7px;font-family:'Barlow',sans-serif;font-size:16px;color:#222;background:#f8fafc;outline:none;letter-spacing:6px;">
     </div>
     <button class="btn-login" onclick="attemptWelcomeLogin()">Continue to FieldLog</button>
     <div style="font-size:12px;color:#aaa;margin-top:16px;cursor:pointer;" onclick="resetIdentity()">Not you? Switch user</div>
@@ -455,7 +466,7 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
   <!-- v6: no logo; wordmark + REPORT date, then client / number, then the full project name (2 lines max) -->
   <div class="v6-top">
     <div class="v6-top-row"><div class="v6-brand">BALAR <b>FieldLog</b></div><div class="date-badge" id="header-date"></div></div>
-    <div class="v6-top-row v6-top-row2"><div class="v6-top-sub" id="v6-top-sub"></div><div class="v6-top-btns" id="v6-top-btns" style="display:none;"><button type="button" class="v6-tb" onclick="flHomeOpen()">&#9776; My Reports</button><button type="button" class="v6-tb" id="v6-refresh-btn" onclick="v6RefreshAll()">&#8635; Refresh</button></div></div>
+    <div class="v6-top-row v6-top-row2"><div class="v6-top-sub" id="v6-top-sub"></div><div class="v6-top-btns" id="v6-top-btns" style="display:none;"><button type="button" class="v6-tb" onclick="flHomeLeave()">&#9776; My Reports</button><button type="button" class="v6-tb" id="v6-refresh-btn" onclick="v6RefreshAll()">&#8635; Refresh</button></div></div>
     <div class="v6-top-proj" id="v6-top-proj"></div>
   </div>
 </header>
@@ -529,7 +540,6 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
         <div class="card posted">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div class="posted-badge">&#10003; Day Type Saved</div>
-            <button class="btn-edit-header" onclick="editDayType()">Edit</button>
           </div>
           <div id="daytype-summary" style="font-size:13px;color:#333;margin-top:8px;"></div>
         </div>
@@ -556,7 +566,6 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
         <div class="card posted" id="conditions-posted-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div class="posted-badge">✓ Conditions Saved</div>
-            <button class="btn-edit-header" onclick="editConditions()">Edit</button>
           </div>
           <div id="conditions-summary" style="font-size:13px;color:#333;margin-top:8px;"></div>
         </div>
@@ -588,7 +597,6 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
         <div class="card posted">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
             <div class="posted-badge">✓ Checklist Saved</div>
-            <button class="btn-edit-header" onclick="editChecklist()">Edit</button>
           </div>
           <div id="checklist-summary" style="font-size:13px;color:#333;"></div>
         </div>
@@ -620,7 +628,6 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
           <div class="card posted">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <div class="posted-badge">&#10003; Equipment Saved</div>
-              <button class="btn-edit-header" onclick="editEquipment()">Edit</button>
             </div>
             <div id="eq-summary" style="font-size:13px;color:#333;line-height:1.8;"></div>
           </div>
@@ -630,17 +637,16 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
             <button type="button" id="eq-copy-btn" onclick="_eqCopyLast()" style="width:100%;margin-bottom:10px;padding:9px 12px;border:1px solid #c9d3de;border-radius:7px;background:#fff;color:#1b2d42;font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;cursor:pointer;">&#128203; Copy from last report</button>
             <div class="item-list" id="equipment-list"><div style="color:#aaa;font-size:13px;padding:4px 0;">No equipment added yet.</div></div>
             <div class="add-item-row">
-              <select id="equipment-select" style="flex:2;" onchange="toggleCustomInput('equipment-select','equipment-custom')"><option value="">Select equipment...</option></select>
-              <input type="number" id="equipment-count" placeholder="Qty" min="1" style="max-width:75px;flex:0 0 75px;">
-              <button class="add-item-btn" onclick="addEquipmentItem()">+</button>
+              <select id="equipment-select" style="flex:1;" onchange="_eqPick(this)"><option value="">+ Add equipment&hellip;</option></select>
+              <input type="number" id="equipment-count" placeholder="Qty" min="1" style="display:none;">
             </div>
-            <input type="text" id="equipment-custom" placeholder="Or type custom equipment..." style="width:100%;font-size:16px;padding:9px 12px;border:1px solid #d0d7de;border-radius:7px;background:#f8fafc;outline:none;margin-top:6px;display:none;">
+            <input type="text" id="equipment-custom" style="display:none;">
             <div style="margin-top:10px;display:flex;align-items:center;gap:8px;">
               <input type="checkbox" id="equipment-none-check" onchange="toggleNoneOnSite('equipment')" style="width:16px;height:16px;cursor:pointer;">
               <label for="equipment-none-check" style="font-size:13px;color:#555;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500;margin:0;">None on site today</label>
             </div>
             <div id="eq-error" class="error-box" style="margin-top:8px;display:none;"></div>
-            <button class="btn-post-header" style="margin-top:12px;background:#1b2d42;" onclick="saveEquipment()">&#128190; Save Equipment</button>
+            <div id="eq-foot" style="margin-top:12px;"></div>
           </div>
         </div>
         </div>
@@ -654,7 +660,6 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
           <div class="card posted">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
               <div class="posted-badge">&#10003; Workforce Saved</div>
-              <button class="btn-edit-header" onclick="editWorkforce()">Edit</button>
             </div>
             <div id="wf-summary" style="font-size:13px;color:#333;line-height:1.8;"></div>
           </div>
@@ -669,7 +674,6 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
               <label for="workforce-none-check" style="font-size:13px;color:#555;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500;margin:0;">None on site today</label>
             </div>
             <div id="wf-error" class="error-box" style="margin-top:8px;display:none;"></div>
-            <button class="btn-post-header" style="margin-top:12px;background:#1b2d42;" onclick="saveWorkforce()">&#128190; Save Workforce</button>
           </div>
         </div>
         </div>
@@ -739,7 +743,7 @@ html.flh-lock, html.flh-lock body, html.flh-lock main{overflow:hidden !important
           <div id="narrative-form-view">
             <div class="card header-card">
               <div style="font-size:13px;color:#555;margin-bottom:10px;">Provide an overall summary of work performed today. This will appear at the top of the generated report.</div>
-              <textarea id="daily-narrative" rows="5" placeholder="Enter daily summary narrative..." style="width:100%;font-size:14px;padding:10px 12px;border:1px solid #d0d7de;border-radius:7px;background:#f8fafc;outline:none;resize:vertical;font-family:'Barlow',sans-serif;line-height:1.5;box-sizing:border-box;"></textarea>
+              <textarea id="daily-narrative" rows="5" placeholder="Enter daily summary narrative..." style="width:100%;font-size:16px;padding:10px 12px;border:1px solid #d0d7de;border-radius:7px;background:#f8fafc;outline:none;resize:vertical;font-family:'Barlow',sans-serif;line-height:1.5;box-sizing:border-box;"></textarea>
               <button class="btn-post-header" id="btn-save-narrative" onclick="saveNarrative()" style="margin-top:10px;background:#1b2d42;">&#128190; Save Narrative</button>
             </div>
           </div>
@@ -1325,7 +1329,7 @@ function onDateChange(){
 function buildEquipmentDropdown(selId){
   const sel=document.getElementById(selId);
   if(!sel)return;
-  sel.innerHTML='<option value="">Select equipment...</option>';
+  sel.innerHTML = selId==='equipment-select' ? '<option value="">+ Add equipment&hellip;</option>' : '<option value="">Select equipment...</option>';
   // Get project type from dailyHeader if available
   var pType = (dailyHeader&&dailyHeader.projectType ? dailyHeader.projectType.toLowerCase() : '');
   var list = [];
@@ -1376,7 +1380,7 @@ function saveConditions(){
     if(ok !== true) return;   // failure keeps the form open with its Retry panel
     document.getElementById('conditions-form-view').style.display='none';
     document.getElementById('conditions-posted-view').style.display='block';
-    document.getElementById('conditions-summary').textContent = weather + ' · ' + temp + '°F';
+    document.getElementById('conditions-summary').innerHTML = _v6CondHtml(weather, temp);
     try{ _flRenderHeaderSummary(dailyHeader); }catch(e){}
   });
 }
@@ -1411,7 +1415,7 @@ function _flDayTypeShow(h){
   var _c = document.getElementById('daytype-cancel'); if(_c) _c.style.display = 'none';
   var _e = document.getElementById('daytype-error'); if(_e) _e.style.display = 'none';
   if(v){
-    document.getElementById('daytype-summary').textContent = v;
+    document.getElementById('daytype-summary').innerHTML = _v6TapBox('<div style="font-size:15px;font-weight:600;">'+_wfEsc(v)+'</div>', 'editDayType()', 'Edit day type')+_v6TapHint();
     f.style.display = 'none'; p.style.display = 'block';
   } else {
     _flSetDayTypeSelect('day-type', '');
@@ -1451,9 +1455,8 @@ function saveChecklist(){
   .then(function(ok){
     if(_chkBtn){ _chkBtn.disabled=false; _chkBtn.innerHTML=_chkLbl; }
     if(ok !== true) return;
-    var checked = checks.length > 0 ? checks.join(', ') : 'No items checked';
     var summaryEl = document.getElementById('checklist-summary');
-    if(summaryEl) summaryEl.textContent = checked;
+    if(summaryEl) summaryEl.innerHTML = _v6CheckHtml(checks, dailyHeader.allChecklistItems);
     document.getElementById('checklist-form-view').style.display = 'none';
     document.getElementById('checklist-posted-view').style.display = 'block';
     try{ _flRenderHeaderSummary(dailyHeader); }catch(e){}
@@ -1469,7 +1472,8 @@ function editChecklist(){
 // ── Equipment and Workforce saves (2026-10-15: separate cards) ──
 // Each writes only its own column (20 = equipment, 21 = workforce) and only
 // condenses once the sheet confirms, like the other section saves.
-function _flResSave(kind){
+function _flResSave(kind, opts){
+  opts = opts || {};
   if(p2_checkLock()) return;
   if(!dailyHeader) return;
   var isEq = kind==='equipment';
@@ -1482,17 +1486,24 @@ function _flResSave(kind){
     return;
   }
   errDiv.style.display = 'none';
-  if(isEq) dailyHeader.equipment = items.slice(); else { workforceItems = items; dailyHeader.workforce = items.slice(); }
+  // Copies, not shared objects: the minus/plus buttons change counts in place,
+  // and the unsaved check compares the screen list to dailyHeader (2026-12-14).
+  if(isEq) dailyHeader.equipment = items.map(function(x){ return Object.assign({}, x); }); else { workforceItems = items; dailyHeader.workforce = items.map(function(x){ return Object.assign({}, x); }); }
   _flPersistHeaderIfConfirmed();
-  var btn = document.querySelector('button[onclick="'+(isEq?'saveEquipment()':'saveWorkforce()')+'"]');
+  var btn = isEq ? document.getElementById('eq-done-btn') : document.getElementById('wf-block-btn');
   var lbl = btn ? btn.innerHTML : '';
-  if(btn){ btn.disabled = true; btn.textContent = 'Saving...'; }
+  if(btn){ btn.disabled = true; btn.textContent = 'Saving...'; btn.style.background = '#5c6f85'; btn.style.cursor = 'default'; }
   var cols = {}; cols[isEq ? '20' : '21'] = isEq ? dailyHeader.equipment : dailyHeader.workforce;
-  _flSaveHeaderSection(isEq ? 'Equipment' : 'Workforce', cols, function(){ _flResSave(kind); })
+  // Workforce company block saves keep the card open for the next company
+  // (2026-12-14): skip v6AfterSave's whole-card collapse and the condensed view.
+  if(opts.keepForm) _v6SkipAutoClose = 'Workforce';
+  _flSaveHeaderSection(isEq ? 'Equipment' : 'Workforce', cols, function(){ _flResSave(kind, opts); })
   .then(function(ok){
-    if(btn){ btn.disabled = false; btn.innerHTML = lbl; }
-    if(ok !== true) return;
+    if(btn && document.body.contains(btn)){ btn.disabled = false; btn.innerHTML = lbl; }
+    if(_v6SkipAutoClose === 'Workforce') _v6SkipAutoClose = null;
+    if(ok !== true){ if(!isEq) _wfRender(); else _eqRefreshBtn(); return; }
     if(!isEq) _wfOpen = null;
+    if(opts.keepForm){ _wfRender(); try{ v6Refresh(); }catch(e){} return; }
     _flResShowSaved(kind);
     try{ _flRenderHeaderSummary(dailyHeader); }catch(e){}
   });
@@ -1518,7 +1529,7 @@ function _flResShowForm(kind){
 }
 function editEquipment(){
   if(p2_checkLock()) return;
-  equipmentItems = ((dailyHeader && dailyHeader.equipment) || []).slice();
+  equipmentItems = ((dailyHeader && dailyHeader.equipment) || []).map(function(x){ return Object.assign({}, x); });
   var none = equipmentItems.some(function(e){ return e.name==='None'; });
   var cb = document.getElementById('equipment-none-check'); if(cb) cb.checked = none;
   ['equipment-select','equipment-count','equipment-custom'].forEach(function(id){ var el=document.getElementById(id); if(el) el.disabled = none; });
@@ -1660,31 +1671,47 @@ async function toggleSameAsLast(type){
   }
 }
 
+// 2026-12-14: checking "None on site today" with items listed asks first, keeps
+// a copy so unchecking puts them back, and saves None right away.
+var _resBeforeNone = {equipment:null, workforce:null};
 function toggleNoneOnSite(type){
   var _ne=document.getElementById(type==='equipment'?'eq-error':'wf-error'); if(_ne) _ne.style.display='none';
-  if(type === 'equipment'){
-    var cb = document.getElementById('equipment-none-check');
+  var isEq = type === 'equipment';
+  var cb = document.getElementById(isEq ? 'equipment-none-check' : 'workforce-none-check');
+  if(p2_checkLock()){ cb.checked = !cb.checked; return; }
+  if(isEq){
     if(cb.checked){
+      var real = equipmentItems.filter(function(e){ return e.name && e.name!=='None'; });
+      if(real.length && !confirm('This clears the '+real.length+' equipment item'+(real.length===1?'':'s')+' listed and saves None for today.  Continue?')){ cb.checked = false; return; }
+      _resBeforeNone.equipment = real.length ? {key:_flHeaderKey(dailyHeader), items: real.map(function(e){ return Object.assign({}, e); })} : null;
       equipmentItems = [{name:'None', count:0}];
-      document.getElementById('equipment-select').disabled = true;
-      document.getElementById('equipment-count').disabled = true;
-      document.getElementById('equipment-custom').disabled = true;
     } else {
-      equipmentItems = [];
-      document.getElementById('equipment-select').disabled = false;
-      document.getElementById('equipment-count').disabled = false;
-      document.getElementById('equipment-custom').disabled = false;
+      var be = _resBeforeNone.equipment;
+      equipmentItems = (be && be.key === _flHeaderKey(dailyHeader)) ? be.items : [];
+      _resBeforeNone.equipment = null;
     }
+    ['equipment-select','equipment-count','equipment-custom'].forEach(function(id){ var el=document.getElementById(id); if(el) el.disabled = cb.checked; });
     renderEquipmentList('equipment-list', equipmentItems);
+    if(cb.checked) _flResSave('equipment');
   } else {
-    var cb = document.getElementById('workforce-none-check');
     if(cb.checked){
+      var realW = workforceItems.filter(function(w){ return w.classification && w.classification!=='None'; });
+      var n = realW.length;
+      if(n && !confirm('This clears the '+n+' trade'+(n===1?'':'s')+' listed and saves None for today.  Continue?')){ cb.checked = false; return; }
+      _resBeforeNone.workforce = n ? {key:_flHeaderKey(dailyHeader), items: realW.map(function(w){ return Object.assign({}, w); }), extra: _wfExtra.slice()} : null;
       workforceItems = [{classification:'None', count:0}];
+      _wfOpen = null; _wfExtra = []; _wfAddingSub = false;
     } else {
-      workforceItems = [];
+      var b = _resBeforeNone.workforce;
+      if(b && b.key !== _flHeaderKey(dailyHeader)) b = null;
+      workforceItems = b ? b.items : [];
+      _wfExtra = b ? b.extra : [];
+      _resBeforeNone.workforce = null;
+      _wfAddingSub = false;
+      _wfOpen = b ? _wfPrime() : null;   // open the prime so Done / Save is right there
     }
-    _wfOpen = null; _wfExtra = []; _wfAddingSub = false;
     renderWorkforceList('workforce-list', workforceItems);
+    if(cb.checked) _flResSave('workforce');
   }
 }
 function addEquipmentItem(){
@@ -1750,6 +1777,7 @@ function getItemName(selId,customId){
   return sel.value==='__other__'?custom.value.trim():(sel.value||custom.value.trim());
 }
 function renderEquipmentList(listId,items){
+  if(listId==='equipment-list') setTimeout(_eqRefreshBtn, 0);
   var list=document.getElementById(listId);if(!list)return;
   if(!items||items.length===0){list.innerHTML="<div style='color:#aaa;font-size:13px;padding:4px 0;'>No equipment added yet.</div>";return;}
   var html="";
@@ -1761,7 +1789,7 @@ function renderEquipmentList(listId,items){
     if(listId==='equipment-list'){
       var _sb="width:32px;height:32px;border:1px solid #c9d3de;border-radius:7px;background:#f8fafc;font-size:17px;cursor:pointer;";
       html+="<button type='button' onclick='_eqStep("+i+",-1)' style='"+_sb+"'>&minus;</button>"+
-            "<span style='min-width:24px;text-align:center;font-weight:600;font-size:15px;'>"+items[i].count+"</span>"+
+            "<button type='button' onclick='_eqEditCount("+i+")' aria-label='Edit count' style='min-width:36px;height:32px;padding:0 6px;border:1px solid #d0d7de;border-radius:7px;background:#fff;font-family:Barlow,sans-serif;font-weight:600;font-size:15px;color:#0d1b2a;cursor:pointer;'>"+items[i].count+"</button>"+
             "<button type='button' onclick='_eqStep("+i+",1)' style='"+_sb+"'>+</button>";
     } else {
     html+="<span class='item-row-count'>"+items[i].count+"</span>";
@@ -1782,7 +1810,7 @@ function renderWorkforceList(listId,items){
     html+="<div class='item-row'>";
     html+="<span class='item-row-name'>"+items[i].classification+"</span>";
     html+="<div class='item-row-right'>";
-    html+="<input type='number' class='item-row-count-input' min='1' value='"+items[i].count+"' data-idx='"+i+"' onchange='updateWorkforceCount("+i+",this.value,\""+listId+"\")' style='width:48px;padding:3px 6px;border:1px solid #d0d7de;border-radius:5px;font-size:13px;text-align:center;'>";
+    html+="<input type='number' class='item-row-count-input' min='1' value='"+items[i].count+"' data-idx='"+i+"' onchange='updateWorkforceCount("+i+",this.value,\""+listId+"\")' style='width:48px;padding:3px 6px;border:1px solid #d0d7de;border-radius:5px;font-size:16px;text-align:center;'>";
     html+="<button class='item-row-remove' data-list='"+listId+"' data-idx='"+i+"' onclick='removeWorkforceFrom(this.dataset.list,this.dataset.idx)'>x</button>";
     html+="</div></div>";
   }
@@ -1852,6 +1880,29 @@ function _flWfSummary(list){
   return order.map(function(k){ return by[k].name+': '+by[k].items.map(function(w){ return w.classification+' '+w.count; }).join(', '); }).join(' · ');
 }
 // Saved (condensed) card views, 2026-10-15: a list of rows, not a sentence.
+var V6_CHEV = '<svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="#8d9fb5" stroke-width="2"/></svg>';
+// A saved summary you tap to edit (2026-12-15).  onclickJs runs on tap or Enter.
+function _v6TapBox(inner, onclickJs, label, attrs){
+  return '<div class="v6-tapbox" role="button" tabindex="0" aria-label="'+_wfEsc(label)+'" '+(attrs||'')+
+         ' onclick="'+onclickJs+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();this.click();}">'+
+         inner+'<span class="v6-chev">'+V6_CHEV+'</span></div>';
+}
+function _v6TapHint(t){ return '<div class="v6-taphint">'+(t||'Tap to edit')+'</div>'; }
+function _v6Kv(k, v){ return '<div class="v6-kv"><span>'+_wfEsc(k)+'</span><span>'+_wfEsc(v)+'</span></div>'; }
+function _v6CondHtml(w, t){ return _v6TapBox(_v6Kv('Weather', w)+_v6Kv('Temperature', t+'°F'), 'editConditions()', 'Edit conditions')+_v6TapHint(); }
+function _v6CheckHtml(checks, all){
+  checks = checks || []; var n = (all && all.length) || CHECKLIST_ITEMS.length;
+  var CK = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="flex-shrink:0"><path d="M2.5 7.5l3 3 6-6.5" fill="none" stroke="#1e6b3a" stroke-width="2"/></svg>';
+  var rows = checks.length ? checks.map(function(c){ return '<div style="display:flex;align-items:center;gap:8px;font-size:14px;padding:1px 0;">'+CK+_wfEsc(c)+'</div>'; }).join('')
+                           : '<span style="color:#888;font-style:italic;font-size:14px;">No items checked</span>';
+  return '<div style="font-size:13px;color:#555;margin-bottom:6px;">'+checks.length+' of '+n+' checked</div>'+_v6TapBox(rows, 'editChecklist()', 'Edit checklist')+_v6TapHint();
+}
+// Saved Workforce: tapping a company opens the card on that company.
+function _wfOpenCo(name){
+  editWorkforce();
+  if(!dailyHeader || (typeof p2_checkLock==='function' && p2_checkLock())) return;
+  _wfOpen = name; _wfRender();
+}
 function _flSavedBox(inner){
   return '<div style="padding:9px 12px;border:1px solid #e0e5ea;border-radius:8px;background:#f8fafc;margin-bottom:8px;line-height:1.45;">'+inner+'</div>';
 }
@@ -1859,18 +1910,18 @@ function _flEqSavedHtml(list){
   if(typeof list==='string'){ try{ list=JSON.parse(list); }catch(e){ list=[]; } }
   list = list || [];
   if(!list.length) return '';
-  if(list.length===1 && list[0].name==='None') return '<span style="color:#888;font-style:italic;">None on site today</span>';
+  if(list.length===1 && list[0].name==='None') return _v6TapBox('<span style="color:#888;font-style:italic;">None on site today</span>', 'editEquipment()', 'Edit equipment')+_v6TapHint();
   var tot = 0; list.forEach(function(e){ tot += (parseInt(e.count)||0); });
   var rows = list.map(function(e){
     return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:2px 0;"><span>'+_wfEsc(e.name)+'</span><strong>'+(parseInt(e.count)||0)+'</strong></div>';
   }).join('');
-  return '<div style="display:flex;justify-content:space-between;font-size:13px;color:#555;margin-bottom:6px;"><span>'+list.length+' type'+(list.length===1?'':'s')+'</span><span>Total <strong>'+tot+'</strong></span></div>'+_flSavedBox(rows);
+  return '<div style="display:flex;justify-content:space-between;font-size:13px;color:#555;margin-bottom:6px;"><span>'+list.length+' type'+(list.length===1?'':'s')+'</span><span>Total <strong>'+tot+'</strong></span></div>'+_v6TapBox(rows, 'editEquipment()', 'Edit equipment')+_v6TapHint();
 }
 function _flWfSavedHtml(list){
   if(typeof list==='string'){ try{ list=JSON.parse(list); }catch(e){ list=[]; } }
   list = list || [];
   if(!list.length) return '';
-  if(list.length===1 && list[0].classification==='None') return '<span style="color:#888;font-style:italic;">None on site today</span>';
+  if(list.length===1 && list[0].classification==='None') return _v6TapBox('<span style="color:#888;font-style:italic;">None on site today</span>', 'editWorkforce()', 'Edit workforce')+_v6TapHint();
   var order=[], by={}, prime=_wfPrime(), tot=0;
   list.forEach(function(w){
     var c=String(w.company||'').trim()||prime, k=_wfNorm(c);
@@ -1883,9 +1934,10 @@ function _flWfSavedHtml(list){
     var rows = g.items.map(function(w){
       return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#555;padding:1px 0;"><span>'+_wfEsc(w.classification)+'</span><span>'+(parseInt(w.count)||0)+'</span></div>';
     }).join('');
-    h += _flSavedBox('<div style="font-weight:600;font-size:15px;margin-bottom:3px;">'+_wfEsc(g.name)+' <span style="font-weight:500;font-size:12px;color:#777;">'+role+' · '+g.sub+'</span></div>'+rows);
+    h += _v6TapBox('<div style="font-weight:600;font-size:15px;margin-bottom:3px;">'+_wfEsc(g.name)+' <span style="font-weight:500;font-size:12px;color:#777;">'+role+' · '+g.sub+'</span></div>'+rows,
+                   '_wfOpenCo(this.dataset.co)', 'Edit '+g.name, 'data-co="'+_wfEsc(g.name)+'"');
   });
-  return h;
+  return h + _v6TapHint('Tap a company to edit it');
 }
 // Short header card line: "7 on site, 2 types" / "18 on site, 3 companies".
 function _flResCountLine(kind, list){
@@ -1910,14 +1962,15 @@ function _wfRender(){
   var groups = _wfGroups(); _wfGroupsCache = groups;
   var openK = _wfOpen===null ? null : _wfNorm(_wfOpen);
   if(openK===null && !workforceItems.length && !_wfExtra.length) openK = _wfNorm(_wfPrime());   // nothing yet: open the prime
-  var tot = _wfTotal();
+  var tot = _wfTotal(), _wfClosedShown = false;
   var h = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:#555;"><span>Companies on site</span><span>Total <strong>'+tot+'</strong></span></div>';
   groups.forEach(function(g,gi){
     var sub = 0; g.idx.forEach(function(i){ sub += (parseInt(workforceItems[i].count)||0); });
     var role = g.prime ? 'prime' : 'sub';
     var tag = '';   // no "not on list" tag in the app (Drew, 2026-10-15); the server emails the office on its own
     if(_wfNorm(g.name)===openK){
-      h += '<div style="border:1.5px solid #1b2d42;border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff;">';
+      var _dirtyBlk = _wfDirty();
+      h += '<div style="border:1.5px solid '+(_dirtyBlk?'#c98a00':'#1b2d42')+';border-radius:8px;padding:10px 12px;margin-bottom:8px;background:'+(_dirtyBlk?'#fffaf0':'#fff')+';">';
       h += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span style="font-weight:600;font-size:15px;">'+_wfEsc(g.name)+' <span style="font-weight:500;font-size:12px;color:#777;">'+role+'</span>'+tag+'</span>'+
            (g.prime?'':'<button type="button" onclick="_wfRemoveCo('+gi+')" style="border:none;background:none;color:#9b1c2e;font-size:13px;cursor:pointer;">Remove</button>')+'</div>';
       if(!g.idx.length) h += '<div style="color:#aaa;font-size:13px;padding:6px 0;">No trades added yet.</div>';
@@ -1926,26 +1979,29 @@ function _wfRender(){
         h += '<div style="display:flex;align-items:center;gap:8px;margin-top:8px;">'+
              '<span style="flex:1;font-size:15px;">'+_wfEsc(it.classification)+'</span>'+
              '<button type="button" onclick="_wfStep('+i+',-1)" style="width:36px;height:36px;border:1px solid #c9d3de;border-radius:7px;background:#f8fafc;font-size:18px;cursor:pointer;">&minus;</button>'+
-             '<span style="min-width:26px;text-align:center;font-weight:600;font-size:16px;">'+(parseInt(it.count)||0)+'</span>'+
+             '<button type="button" onclick="_wfEditCount('+i+')" aria-label="Edit count" style="min-width:38px;height:36px;padding:0 6px;border:1px solid #d0d7de;border-radius:7px;background:#fff;font-family:\'Barlow\',sans-serif;font-weight:600;font-size:16px;color:#0d1b2a;cursor:pointer;">'+(parseInt(it.count)||0)+'</button>'+
              '<button type="button" onclick="_wfStep('+i+',1)" style="width:36px;height:36px;border:1px solid #c9d3de;border-radius:7px;background:#f8fafc;font-size:18px;cursor:pointer;">+</button>'+
              '<button class="item-row-remove" type="button" onclick="_wfRemoveTrade('+i+')">x</button></div>';
       });
-      var opts = '<option value="">Add trade...</option>'+workforceData.map(function(n){ return '<option value="'+_wfEsc(n)+'">'+_wfEsc(n)+'</option>'; }).join('')+'<option value="__other__">Other / Not Listed...</option>';
-      h += '<div class="add-item-row" style="margin-top:10px;">'+
-           '<select id="wf-add-trade" style="flex:2;font-size:16px;" onchange="document.getElementById(\'wf-add-trade-custom\').style.display=this.value===\'__other__\'?\'block\':\'none\'">'+opts+'</select>'+
-           '<input type="number" id="wf-add-count" placeholder="No." min="1" inputmode="numeric" style="max-width:75px;flex:0 0 75px;font-size:16px;">'+
-           '<button class="add-item-btn" type="button" onclick="_wfAddTrade('+gi+')">+</button></div>'+
-           '<input type="text" id="wf-add-trade-custom" placeholder="Type the trade..." style="width:100%;font-size:16px;padding:9px 12px;border:1px solid #d0d7de;border-radius:7px;background:#f8fafc;outline:none;margin-top:6px;display:none;">';
-      h += '<button type="button" onclick="_wfDone()" style="width:100%;margin-top:10px;padding:9px;border:1px solid #1b2d42;border-radius:7px;background:#1b2d42;color:#fff;font-family:\'Barlow\',sans-serif;font-size:15px;font-weight:600;cursor:pointer;">Done</button>';
+      // 2026-12-15: dropdown only; trades already listed for this company are left out.
+      var listed = {}; g.idx.forEach(function(ix){ listed[_wfNorm(workforceItems[ix].classification)] = 1; });
+      var opts = '<option value="">+ Add a trade&hellip;</option>'+workforceData.filter(function(n){ return !listed[_wfNorm(n)]; }).map(function(n){ return '<option value="'+_wfEsc(n)+'">'+_wfEsc(n)+'</option>'; }).join('')+'<option value="__other__">Other / Not Listed...</option>';
+      h += '<div style="margin-top:10px;"><select id="wf-add-trade" style="width:100%;font-size:16px;" onchange="_wfPick('+gi+',this)">'+opts+'</select></div>';
+      h += _wfDirty()
+        ? '<div style="font-size:13px;color:#8a5a00;margin-top:10px;">&#9888; Not saved yet</div>'+
+          '<button type="button" id="wf-block-btn" onclick="_wfBlockDone()" style="width:100%;margin-top:6px;padding:11px;border:0;border-radius:8px;background:#1b2d42;color:#fff;font-family:\'Barlow Condensed\',sans-serif;font-size:18px;font-weight:700;letter-spacing:0.5px;cursor:pointer;">Done / Save</button>'
+        : '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:14px;"><span style="color:#1e6b3a;">&#10003; All changes saved</span><button type="button" onclick="_wfBlockDone()" style="border:none;background:none;color:#1b2d42;font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 0;">Close</button></div>';
       h += '</div>';
     } else {
-      var detail = g.idx.length ? g.idx.map(function(i){ return _wfEsc(workforceItems[i].classification)+' '+(parseInt(workforceItems[i].count)||0); }).join(', ') : '<span style="color:#aaa;">No trades yet</span>';
-      h += '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:9px 12px;border:1px solid #e0e5ea;border-radius:8px;background:#f8fafc;margin-bottom:8px;">'+
-           '<div><div style="font-weight:600;font-size:15px;">'+_wfEsc(g.name)+' <span style="font-weight:500;font-size:12px;color:#777;">'+role+' · '+sub+'</span>'+tag+'</div>'+
-           '<div style="font-size:13px;color:#555;margin-top:2px;">'+detail+'</div></div>'+
-           '<button type="button" onclick="_wfEdit('+gi+')" style="border:none;background:none;color:#1565c0;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;">Edit</button></div>';
+      var detail = g.idx.length
+        ? g.idx.map(function(i){ return '<div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#555;padding:1px 0;"><span>'+_wfEsc(workforceItems[i].classification)+'</span><span>'+(parseInt(workforceItems[i].count)||0)+'</span></div>'; }).join('')
+        : '<span style="color:#aaa;font-size:13px;">No trades yet</span>';
+      _wfClosedShown = true;
+      h += _v6TapBox('<div style="font-weight:600;font-size:15px;margin-bottom:3px;">'+_wfEsc(g.name)+' <span style="font-weight:500;font-size:12px;color:#777;">'+role+' · '+sub+'</span>'+tag+'</div>'+detail,
+                     '_wfEdit('+gi+')', 'Edit '+g.name);
     }
   });
+  if(_wfClosedShown) h += _v6TapHint('Tap a company to edit it');
   if(_wfAddingSub){
     var have = {}; groups.forEach(function(g){ have[_wfNorm(g.name)] = 1; });
     var subs = _wfSubs().filter(function(s){ return !have[_wfNorm(s)]; });
@@ -1965,6 +2021,7 @@ function _wfRender(){
     h += '<button type="button" onclick="_wfShowAddSub()" style="width:100%;padding:9px;border:1px dashed #9aa8b6;border-radius:8px;background:none;color:#555;font-family:\'Barlow\',sans-serif;font-size:14px;cursor:pointer;">+ Add subcontractor on site</button>';
   }
   list.innerHTML = h;
+  try{ v6Refresh(); }catch(e){}
 }
 function _wfLocked(){ return (typeof p2_checkLock==='function') && p2_checkLock(); }
 function _wfEdit(gi){ if(_wfLocked()) return; var g=_wfGroupsCache[gi]; if(!g) return; _wfOpen=g.name; _wfAddingSub=false; _wfRender(); }
@@ -2001,10 +2058,12 @@ function _wfAddTrade(gi){
 function _wfRemoveCo(gi){
   if(_wfLocked()) return;
   var g=_wfGroupsCache[gi]; if(!g || g.prime) return;
+  if(!confirm('Remove '+g.name+' from today\'s workforce?')) return;
   var k=_wfNorm(g.name);
   workforceItems=workforceItems.filter(function(w){ return _wfNorm(_wfCo(w))!==k; });
   _wfExtra=_wfExtra.filter(function(c){ return _wfNorm(c)!==k; });
   _wfOpen=null; _wfRender();
+  if(_wfDirty() && workforceItems.length) _flResSave('workforce', {keepForm:true});
 }
 function _wfShowAddSub(){
   if(_wfLocked()) return;
@@ -2043,7 +2102,7 @@ async function _wfCopyLast(){
   var prime=_wfPrime();
   workforceItems = wf.map(function(w){ return {company:String(w.company||'').trim()||prime, classification:w.classification, count:parseInt(w.count)||1}; });
   var nc=document.getElementById('workforce-none-check'); if(nc) nc.checked=false;
-  _wfOpen=null; _wfExtra=[]; _wfAddingSub=false; _wfRender();
+  _wfOpen=prime; _wfExtra=[]; _wfAddingSub=false; _wfRender();   // review, then Done / Save
   var _we=document.getElementById('wf-error'); if(_we) _we.style.display='none';
   showToast('Copied workforce from '+(last.date||'the last report')+'. Edit as needed.');
 }
@@ -3029,7 +3088,7 @@ function _flSaveHeaderSection(label, columns, retryFn){
   .then(function(ok){
     _flClearSectionWarn(label);          // removes the pending notice too
     if(ok === 'locked') return false;    // banner already shown; no retry offered
-    if(ok === true){ try{ v6AfterSave(label); }catch(e){} }   // v6: close only once the sheet confirms
+    if(ok === true){ try{ _flDraftClearLabel(label); }catch(e){} try{ v6AfterSave(label); }catch(e){} }   // v6: close only once the sheet confirms
     if(ok) showToast(label + ' saved \u2713', false);
     else _flShowSectionWarn(label, retryFn);
     return ok;
@@ -3303,8 +3362,8 @@ function restoreHeader(h){
   buildEquipmentDropdown('equipment-select');
   buildEquipmentDropdown('edit-equipment-select');
   // Restore in-memory arrays so saveResources and validation see correct state
-  equipmentItems = (h.equipment||[]).slice();
-  workforceItems = (h.workforce||[]).slice();
+  equipmentItems = (h.equipment||[]).map(function(x){ return Object.assign({}, x); });
+  workforceItems = (h.workforce||[]).map(function(x){ return Object.assign({}, x); });
   // Restore None checkboxes visual state
   var eqNoneCb = document.getElementById('equipment-none-check');
   var wfNoneCb = document.getElementById('workforce-none-check');
@@ -3368,7 +3427,7 @@ function restoreHeader(h){
     var condSummary = document.getElementById('conditions-summary');
     if(condFormView) condFormView.style.display='none';
     if(condPostedView) condPostedView.style.display='block';
-    if(condSummary) condSummary.textContent = h.dailyWeather+' · '+h.dailyTemperature+'°F';
+    if(condSummary) condSummary.innerHTML = _v6CondHtml(h.dailyWeather, h.dailyTemperature);
     // Pre-fill form fields too
     var wEl=document.getElementById('weather');var tEl=document.getElementById('temperature');
     if(wEl)wEl.value=h.dailyWeather||'';
@@ -3389,7 +3448,7 @@ function restoreHeader(h){
   var clForm = document.getElementById('checklist-form-view');
   if(h.checklistSaved){
     var clSummary = document.getElementById('checklist-summary');
-    if(clSummary) clSummary.textContent = (h.checks && h.checks.length > 0) ? h.checks.join(', ') : 'No items checked';
+    if(clSummary) clSummary.innerHTML = _v6CheckHtml(h.checks, h.allChecklistItems);
     if(clPosted) clPosted.style.display='block';
     if(clForm) clForm.style.display='none';
   } else {
@@ -3515,8 +3574,8 @@ function saveEditHeader(){
   dailyHeader.dailyWeather=document.getElementById('edit-header-weather').value;
   dailyHeader.dailyTemperature=document.getElementById('edit-header-temp').value.trim();
   dailyHeader.dayType=document.getElementById('edit-header-daytype').value;
-  dailyHeader.equipment=editEquipmentItems.slice();
-  dailyHeader.workforce=editWorkforceItems.slice();
+  dailyHeader.equipment=editEquipmentItems.map(function(x){ return Object.assign({}, x); });
+  dailyHeader.workforce=editWorkforceItems.map(function(x){ return Object.assign({}, x); });
   // Edits can change the date/project, so recompute the key — but only persist
   // if the header is confirmed. flRepostHeader below confirms and caches it.
   currentProjectKey = dailyHeader.projectNumber + '||' + dailyHeader.project + '||' + dailyHeader.date;
@@ -3680,6 +3739,7 @@ function showEntryError(msg){
 }
 
 function clearEntryForm(){
+  try{ _flDraftClearPart('entry'); }catch(e){}
   ['work-desc','notes','station','gps-location','entry-temperature'].forEach(function(id){
     var el=document.getElementById(id);if(el)el.value='';
   });
@@ -4319,6 +4379,13 @@ function _flReportBtnBusy(on){
 }
 
 function openReportModal(){
+  // 2026-12-14: the report is built from what is saved; stop if something isn't.
+  var _uns = _v6UnsavedList();
+  if(_uns.length){
+    alert('Save these first so they are in the report:\n\n' + _uns.map(function(u){ return u.label; }).join(', '));
+    _v6ShowSection(_uns[0].k);
+    return;
+  }
   _flReportBtnBusy(true);
   // Check for unsynced entries
   var checkDate = dailyHeader ? dailyHeader.date : new Date().toLocaleDateString('en-US');
@@ -5444,7 +5511,7 @@ function p2_openSignModal(){
   var modal=document.getElementById('p2-sign-modal');
   if(modal){
     var ni=document.getElementById('p2-sign-name');
-    if(ni) ni.value=localStorage.getItem('balar_inspector_name')||'';
+    if(ni) _p2LockSignName(ni, localStorage.getItem('balar_inspector_name')||'');
     var er=document.getElementById('p2-sign-error');
     if(er) er.style.display='none';
     modal.style.display='flex';
@@ -5605,13 +5672,24 @@ function p2_initiateSign() {
   }
   var prefill = localStorage.getItem('balar_inspector_name') || '';
   var nameInput = document.getElementById('p2-sign-name');
-  if (nameInput) nameInput.value = prefill;
+  if (nameInput) _p2LockSignName(nameInput, prefill);
   var modal = document.getElementById('p2-sign-modal');
   if (modal) {
     modal.style.display = 'flex';
     document.getElementById('p2-sign-error').style.display = 'none';
-    if (nameInput) nameInput.focus();
+    if (nameInput && !prefill) nameInput.focus();   // only when there is no name to fill in
   }
+}
+
+// 2026-12-14: the signature name is the logged in inspector and can't be
+// edited (it is what gets signed onto the PDF).  Read only also means no
+// keyboard and no iOS zoom.  If the stored name is ever missing, the box stays
+// editable so the inspector can still sign.
+function _p2LockSignName(el, name){
+  el.value = name;
+  el.readOnly = !!name;
+  el.style.background = name ? '#eef1f4' : '';
+  el.style.color = name ? '#444' : '';
 }
 
 function p2_closeSignModal() {
@@ -5731,6 +5809,451 @@ function p2_niceDate(value) {
 // (_flSaveHeaderSection returns exactly true).  Status comes from dailyHeader,
 // the same data restoreHeader uses to pick the saved (condensed) view.
 // ═══════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════
+// UNSAVED WORK (2026-12-14)
+// Workforce / Equipment Done-Save state, the "tap Add first" check, the
+// collapse and leave checks, and the draft kept on the phone when the app
+// goes to the background.  Everything here runs on taps and on the app
+// leaving or returning to the screen; nothing polls.
+// ═══════════════════════════════════════════════════════════════
+function _resCanon(kind, list){
+  if(typeof list === 'string'){ try{ list = JSON.parse(list); }catch(e){ list = []; } }
+  list = list || [];
+  if(kind === 'workforce'){
+    if(list.some(function(w){ return w.classification === 'None'; })) return 'None';
+    return list.filter(function(w){ return w.classification && (parseInt(w.count)||0) > 0; })
+      .map(function(w){ return _wfNorm(_wfCo(w))+'|'+_wfNorm(w.classification)+'|'+(parseInt(w.count)||0); })
+      .sort().join('\n');
+  }
+  if(list.some(function(e){ return e.name === 'None'; })) return 'None';
+  return list.filter(function(e){ return e.name && (parseInt(e.count)||0) > 0; })
+    .map(function(e){ return _wfNorm(e.name)+'|'+(parseInt(e.count)||0); })
+    .sort().join('\n');
+}
+// Screen list differs from the header's list.  A failed save shows its own
+// red "Not saved" notice, so comparing to dailyHeader is enough here.
+function _resDirty(kind){
+  if(!dailyHeader) return false;
+  var cur = kind === 'workforce' ? workforceItems : equipmentItems;
+  return _resCanon(kind, cur) !== _resCanon(kind, dailyHeader[kind]);
+}
+function _wfDirty(){ return _resDirty('workforce'); }
+// A trade / item picked in the add row but not added yet ('' when none).
+function _wfPending(){
+  return '';   // 2026-12-15: picking a trade opens the count popup; nothing is left half entered
+  var sel = document.getElementById('wf-add-trade'); if(!sel || !sel.value) return '';
+  if(sel.value === '__other__'){ var c = document.getElementById('wf-add-trade-custom'); return (c && c.value.trim()) || 'the trade you typed'; }
+  return sel.value;
+}
+function _eqPending(){
+  return '';   // 2026-12-15: see _wfPending
+  var sel = document.getElementById('equipment-select'), cus = document.getElementById('equipment-custom');
+  if(sel && sel.disabled) return '';
+  var v = sel ? sel.value : '';
+  if(v === '__other__') return (cus && cus.value.trim()) || 'the equipment you typed';
+  return v || (cus && cus.style.display !== 'none' ? cus.value.trim() : '');
+}
+function _resPending(k){ return k === 'workforce' ? _wfPending() : _eqPending(); }
+function _resPendingMsg(name){ return 'Tap Add to include ' + name + ', or clear it.'; }
+
+// Company block Done / Save.
+function _wfBlockDone(){
+  if(_wfLocked()) return;
+  var p = _wfPending();
+  if(p){ var er = document.getElementById('wf-add-error'); if(er){ er.textContent = _resPendingMsg(p); er.style.display = 'block'; } return; }
+  if(_wfDirty()){ _flResSave('workforce', {keepForm:true}); return; }
+  _wfDone();
+}
+// Equipment Done / Save.
+function _eqDone(){
+  if(p2_checkLock()) return;
+  var p = _eqPending(), er = document.getElementById('eq-error');
+  if(p){ if(er){ er.textContent = _resPendingMsg(p); er.style.display = 'block'; } return; }
+  var saved = dailyHeader && _v6List(dailyHeader.equipment).length > 0;
+  if(_resDirty('equipment') || !saved){ saveEquipment(); return; }
+  _flResShowSaved('equipment'); v6SetOpen('equipment', false); v6Refresh();
+}
+function _eqRefreshBtn(){
+  _eqFilterSelect();
+  var foot = document.getElementById('eq-foot'); if(!foot) return;
+  var b = document.getElementById('eq-done-btn'); if(b && b.disabled) return;   // a save is in flight
+  var saved = dailyHeader && _v6List(dailyHeader.equipment).length > 0;
+  var dirty = _resDirty('equipment');
+  if(saved && !dirty){
+    foot.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;"><span style="color:#1e6b3a;">&#10003; All changes saved</span><button type="button" onclick="_eqDone()" style="border:none;background:none;color:#1b2d42;font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 0;">Close</button></div>';
+  } else {
+    foot.innerHTML = (dirty ? '<div style="font-size:13px;color:#8a5a00;margin-bottom:6px;">&#9888; Not saved yet</div>' : '')+
+      '<button type="button" class="btn-post-header" id="eq-done-btn" style="margin-top:0;background:#1b2d42;" onclick="_eqDone()">Done / Save</button>';
+  }
+  try{ v6Refresh(); }catch(e){}
+}
+// Equipment dropdown leaves out what is already listed (2026-12-15).
+function _eqFilterSelect(){
+  var sel = document.getElementById('equipment-select'); if(!sel) return;
+  var dis = sel.disabled;
+  buildEquipmentDropdown('equipment-select');
+  var listed = {}; equipmentItems.forEach(function(e){ listed[_wfNorm(e.name)] = 1; });
+  Array.prototype.slice.call(sel.options).forEach(function(o){ if(o.value && o.value !== '__other__' && listed[_wfNorm(o.value)]) sel.removeChild(o); });
+  sel.disabled = dis;
+}
+// Tapping an open Workforce / Equipment header to close it.
+function _resCloseOk(k){
+  if(_v6Locked()) return true;
+  var label = k === 'workforce' ? 'Workforce' : 'Equipment';
+  var p = _resPending(k);
+  if(p){ alert(label + ': ' + _resPendingMsg(p)); return false; }
+  if(_resDirty(k)){
+    if(confirm(label + ' has unsaved changes.  Save now?')){
+      if(k === 'workforce') _flResSave('workforce'); else saveEquipment();
+    }
+    return false;   // a confirmed save closes the card itself
+  }
+  // Clean: close on the condensed "Saved" view when there is one.
+  if(dailyHeader && _v6List(dailyHeader[k]).length > 0){
+    if(k === 'workforce'){ _wfOpen = null; _wfAddingSub = false; }
+    _flResShowSaved(k);
+  }
+  return true;
+}
+
+// Sections with unsaved work on screen, in page order.
+function _v6UnsavedList(){
+  var h = dailyHeader, out = [];
+  if(!h || !h.date || _v6Locked()) return out;
+  var cfs = document.getElementById('entries-form-section');
+  if(!cfs || cfs.style.display === 'none') return out;
+  var w = _v6Val('weather'), t = _v6Val('temperature');
+  if((w && w !== String(h.dailyWeather||'').trim()) || (t && t !== String(h.dailyTemperature||'').trim()))
+    out.push({k:'conditions', label:'Conditions'});
+  ['equipment','workforce'].forEach(function(k){
+    if(_resDirty(k) || _resPending(k) || _v6Notice(k) === 'warn')
+      out.push({k:k, label: k === 'workforce' ? 'Workforce' : 'Equipment'});
+  });
+  if(_v6Val('work-desc') || _v6Val('station')) out.push({k:'entry', label:'Add Work Entry'});
+  var n = _v6Val('daily-narrative');
+  if(n && n !== String(h.narrative||'').trim()) out.push({k:'narrative', label:'Daily Summary'});
+  return out;
+}
+function _v6ShowSection(k){
+  v6SetOpen(k, true); v6Refresh();
+  var el = _v6El(k); if(el) try{ el.scrollIntoView({block:'start', behavior:'smooth'}); }catch(e){}
+}
+// Top bar My Reports.
+function flHomeLeave(){
+  var u = _v6UnsavedList();
+  if(u.length){
+    if(!confirm('Unsaved changes in ' + u.map(function(x){ return x.label; }).join(', ') + '.\n\nLeave without saving?')){
+      _v6ShowSection(u[0].k); return;
+    }
+    _flDraftSuppressKey = _flHeaderKey(dailyHeader);   // they chose to leave it: don't keep a draft
+    try{ _flDraftDiscard(); }catch(e){}
+  }
+  flHomeOpen();
+}
+
+
+// ── Count popup (2026-12-15) ───────────────────────────────────
+// Picking a trade or equipment opens it; so does tapping a listed count.
+// Add / Update only changes the list on screen; Done / Save saves.  Cancel,
+// a tap outside, or a swipe down on the top of the popup changes nothing.
+var _cp = null;   // {kind:'wf'|'eq', mode:'add'|'edit', gi, idx, name, other, current, company}
+function _cpOpen(o){
+  if(p2_checkLock()) return;
+  _cp = o;
+  document.getElementById('cp-sub').textContent = o.kind === 'wf' ? (o.company || '') : 'Equipment';
+  document.getElementById('cp-title').textContent = o.other ? (o.kind === 'wf' ? 'Other trade' : 'Other equipment') : o.name;
+  var nw = document.getElementById('cp-name-wrap'), ni = document.getElementById('cp-name');
+  nw.style.display = o.other ? 'block' : 'none'; ni.value = '';
+  document.getElementById('cp-name-label').textContent = o.kind === 'wf' ? 'Trade name' : 'Equipment name';
+  document.getElementById('cp-prompt').textContent = o.mode === 'edit' ? 'Currently ' + o.current + ' on site.  Change to:' : 'How many on site?';
+  document.getElementById('cp-count').value = String(o.mode === 'edit' ? o.current : 1);
+  document.getElementById('cp-error').style.display = 'none';
+  var sh = document.getElementById('cp-sheet'); sh.style.transform = ''; sh.style.bottom = '0px';
+  document.getElementById('cp-overlay').style.display = 'block';
+  document.documentElement.classList.add('flh-lock');
+  _cpFocus(false); _cpSync();
+  if(o.other) setTimeout(function(){ try{ ni.focus(); }catch(e){} }, 60);
+}
+function _cpClose(){
+  var a = document.activeElement; if(a && a.blur) try{ a.blur(); }catch(e){}
+  document.getElementById('cp-overlay').style.display = 'none';
+  document.documentElement.classList.remove('flh-lock');
+  var k = _cp && _cp.kind; _cp = null;
+  if(k === 'wf') _wfRender();
+  if(k === 'eq'){ var s = document.getElementById('equipment-select'); if(s) s.selectedIndex = 0; renderEquipmentList('equipment-list', equipmentItems); }
+}
+function _cpCancel(){ _cpClose(); }
+function _cpNum(){ return parseInt(document.getElementById('cp-count').value, 10) || 0; }
+function _cpStep(d){
+  var n = Math.max(1, Math.min(999, _cpNum() + d));
+  document.getElementById('cp-count').value = String(n); _cpSync();
+}
+function _cpLabel(){
+  if(!_cp) return '';
+  if(_cp.other) return (document.getElementById('cp-name').value.trim() || (_cp.kind === 'wf' ? 'trade' : 'equipment'));
+  return _cp.name;
+}
+function _cpSync(){
+  if(!_cp) return;
+  var n = _cpNum(), ok = document.getElementById('cp-ok');
+  ok.textContent = _cp.mode === 'edit' ? 'Update to ' + (n || '…') : 'Add ' + (n || '…') + ' ' + _cpLabel();
+  document.getElementById('cp-error').style.display = 'none';
+}
+function _cpFocus(on){
+  var c = document.getElementById('cp-count');
+  c.style.border = on ? '2.5px solid #2f6fd6' : '1.5px solid #1b2d42';
+  c.style.boxShadow = on ? '0 0 0 4px rgba(47,111,214,0.18)' : 'none';
+  var h = document.getElementById('cp-hint');
+  if(on){
+    h.textContent = 'Typing replaces the number';
+    var v0 = c.value;
+    try{ c.setSelectionRange(0, v0.length); }catch(e){}
+    setTimeout(function(){ if(c.value === v0) try{ c.setSelectionRange(0, v0.length); }catch(e){} }, 0);   // iOS needs the second try
+  }
+  else h.textContent = (_cp && _cp.mode === 'edit') ? 'Cancel keeps it at ' + _cp.current : 'Tap the number to type it';
+}
+function _cpErr(msg){ var e = document.getElementById('cp-error'); e.textContent = msg; e.style.display = 'block'; }
+function _cpConfirm(){
+  if(!_cp) return;
+  var n = _cpNum();
+  if(n < 1) return _cpErr('Enter a number of 1 or more.  To take it off, use × on the list.');
+  var o = _cp;
+  var name = o.other ? document.getElementById('cp-name').value.trim() : o.name;
+  if(!name) return _cpErr(o.kind === 'wf' ? 'Type the trade name.' : 'Type the equipment name.');
+  if(o.kind === 'wf'){
+    if(o.mode === 'edit'){ var it = workforceItems[o.idx]; if(it) it.count = n; _wfOpen = _wfCo(it || {}); }
+    else {
+      var hit = -1; workforceItems.forEach(function(w, i){ if(_wfNorm(_wfCo(w)) === _wfNorm(o.company) && _wfNorm(w.classification) === _wfNorm(name)) hit = i; });
+      if(hit >= 0){   // an "Other" name that is already listed: change that one instead
+        var cur = parseInt(workforceItems[hit].count) || 0;
+        _cpOpen({kind:'wf', mode:'edit', idx:hit, name:workforceItems[hit].classification, current:cur, company:o.company});
+        document.getElementById('cp-count').value = String(n); _cpSync();
+        document.getElementById('cp-prompt').textContent = workforceItems[hit].classification + ' is already listed (' + cur + ').  Change to:';
+        return;
+      }
+      workforceItems.push({company:o.company, classification:name, count:n});
+      _wfExtra = _wfExtra.filter(function(c){ return _wfNorm(c) !== _wfNorm(o.company); });
+      _wfOpen = o.company;
+    }
+  } else {
+    if(o.mode === 'edit'){ if(equipmentItems[o.idx]) equipmentItems[o.idx].count = n; }
+    else {
+      var eh = equipmentItems.findIndex(function(e){ return _wfNorm(e.name) === _wfNorm(name); });
+      if(eh >= 0){
+        var ec = parseInt(equipmentItems[eh].count) || 0;
+        _cpOpen({kind:'eq', mode:'edit', idx:eh, name:equipmentItems[eh].name, current:ec});
+        document.getElementById('cp-count').value = String(n); _cpSync();
+        document.getElementById('cp-prompt').textContent = equipmentItems[eh].name + ' is already listed (' + ec + ').  Change to:';
+        return;
+      }
+      equipmentItems.push({name:name, count:n});
+    }
+  }
+  _cpClose();
+}
+function _wfPick(gi, sel){
+  var v = sel.value; if(!v) return;
+  var g = _wfGroupsCache[gi]; if(!g){ sel.selectedIndex = 0; return; }
+  var co = g.prime ? _wfPrime() : g.name;
+  _cpOpen({kind:'wf', mode:'add', gi:gi, name: v === '__other__' ? '' : v, other: v === '__other__', company: co});
+}
+function _wfEditCount(i){
+  var it = workforceItems[i]; if(!it || _wfLocked()) return;
+  _wfOpen = _wfCo(it);
+  _cpOpen({kind:'wf', mode:'edit', idx:i, name:it.classification, current: parseInt(it.count) || 0, company:_wfCo(it)});
+}
+function _eqPick(sel){
+  var v = sel.value; if(!v) return;
+  _cpOpen({kind:'eq', mode:'add', name: v === '__other__' ? '' : v, other: v === '__other__'});
+}
+function _eqEditCount(i){
+  var it = equipmentItems[i]; if(!it || it.name === 'None') return;
+  _cpOpen({kind:'eq', mode:'edit', idx:i, name:it.name, current: parseInt(it.count) || 0});
+}
+// Swipe down on the top of the popup = Cancel.
+(function(){
+  var y0 = null, dy = 0;
+  function sheet(){ return document.getElementById('cp-sheet'); }
+  document.addEventListener('touchstart', function(e){
+    var g = document.getElementById('cp-grab');
+    if(!_cp || !g || !g.contains(e.target)) return;
+    y0 = e.touches[0].clientY; dy = 0; sheet().style.transition = 'none';
+  }, {passive:true});
+  document.addEventListener('touchmove', function(e){
+    if(y0 === null) return;
+    dy = Math.max(0, e.touches[0].clientY - y0);
+    sheet().style.transform = 'translateY(' + dy + 'px)';
+  }, {passive:true});
+  document.addEventListener('touchend', function(){
+    if(y0 === null) return;
+    var s = sheet(); s.style.transition = 'transform 0.2s ease'; y0 = null;
+    if(dy > 80){ s.style.transform = 'translateY(100%)'; setTimeout(_cpCancel, 180); }
+    else s.style.transform = '';
+  });
+  // Keep the popup above the on-screen keyboard.
+  if(window.visualViewport){
+    var fit = function(){
+      if(!_cp) return;
+      var vv = window.visualViewport;
+      var gap = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      sheet().style.bottom = gap + 'px';
+    };
+    window.visualViewport.addEventListener('resize', fit);
+    window.visualViewport.addEventListener('scroll', fit);
+  }
+})();
+// ── Draft kept on the phone ────────────────────────────────────
+// Written when the app leaves the screen (a call, another app, screen lock;
+// iOS always sends this before an app can be swiped away) and when the entry
+// description, station or daily summary loses focus.  One record per report
+// (number + name + date) and inspector, kept 7 days.  Each part is dropped
+// once it is saved.  Photos are not kept (too big); native photos are in the
+// camera roll.
+var FL_DRAFT_KEY = 'balar_v6_drafts';
+var FL_DRAFT_DAYS = 7;
+var _flDraftMem = null;           // draft restored this session (re-applied if the header reloads)
+var _flDraftOffered = {};
+var _flDraftSuppressKey = null;
+function _flDraftAll(){
+  var a = {};
+  try{ a = JSON.parse(localStorage.getItem(FL_DRAFT_KEY) || '{}') || {}; }catch(e){ a = {}; }
+  var cut = Date.now() - FL_DRAFT_DAYS * 86400000;
+  for(var k in a){ if(!a[k] || !(a[k].t > cut)) delete a[k]; }
+  return a;
+}
+function _flDraftPut(a){
+  try{
+    if(Object.keys(a).length) localStorage.setItem(FL_DRAFT_KEY, JSON.stringify(a));
+    else localStorage.removeItem(FL_DRAFT_KEY);
+  }catch(e){}
+}
+function _flDraftWrite(){
+  try{
+    var h = dailyHeader;
+    if(!h || !h.date || _v6Locked()) return;
+    var cfs = document.getElementById('entries-form-section');
+    if(!cfs || cfs.style.display === 'none') return;
+    var key = _flHeaderKey(h);
+    if(key === _flDraftSuppressKey) return;
+    var parts = {};
+    var desc = (document.getElementById('work-desc')||{}).value || '', st = _v6Val('station');
+    if(desc.trim() || st){
+      parts.entry = { time:_v6Val('entry-time'), station:st, desc:desc, gps:_v6Val('gps-location'),
+                      weather:_v6Val('entry-weather'), temp:_v6Val('entry-temperature'),
+                      photo: (typeof photoDataUrls !== 'undefined' && photoDataUrls.length > 0) };
+    }
+    var nEl = document.getElementById('daily-narrative');
+    if(nEl && nEl.value.trim() && nEl.value.trim() !== String(h.narrative||'').trim()) parts.narrative = nEl.value;
+    var w = _v6Val('weather'), t = _v6Val('temperature');
+    if((w && w !== String(h.dailyWeather||'').trim()) || (t && t !== String(h.dailyTemperature||'').trim())) parts.conditions = {weather:w, temperature:t};
+    if(_resDirty('workforce')) parts.workforce = { items: workforceItems.map(function(x){ return Object.assign({}, x); }), extra: _wfExtra.slice() };
+    if(_resDirty('equipment')) parts.equipment = { items: equipmentItems.map(function(x){ return Object.assign({}, x); }) };
+    var a = _flDraftAll();
+    if(Object.keys(parts).length){
+      a[key] = { t: Date.now(), insp: localStorage.getItem('balar_inspector_name') || '', parts: parts };
+    } else delete a[key];
+    _flDraftPut(a);
+  }catch(e){}
+}
+var FL_DRAFT_LABELS = {conditions:'Conditions', equipment:'Equipment', workforce:'Workforce', entry:'Add Work Entry', narrative:'Daily Summary'};
+function _flDraftOffer(key){
+  if(key !== _flDraftSuppressKey) _flDraftSuppressKey = null;
+  if(_flDraftOffered[key] || _v6Locked()) return;
+  if(!dailyHeader || _flHeaderKey(dailyHeader) !== key) return;
+  var a = _flDraftAll(), d = a[key];
+  if(!d || !d.parts) return;
+  if(d.insp && d.insp !== (localStorage.getItem('balar_inspector_name') || '')) return;
+  _flDraftOffered[key] = true;
+  var names = Object.keys(FL_DRAFT_LABELS).filter(function(p){ return d.parts[p]; }).map(function(p){ return FL_DRAFT_LABELS[p]; });
+  if(!names.length){ delete a[key]; _flDraftPut(a); return; }
+  var when = new Date(d.t), today = new Date();
+  var tm = when.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'});
+  if(when.toDateString() !== today.toDateString()) tm = when.toLocaleDateString('en-US', {month:'short', day:'numeric'}) + ' ' + tm;
+  if(!confirm('Unsaved work from ' + tm + ' was found for this report:\n\n' + names.join(', ') + '\n\nRestore it?  (Cancel discards it.)')){
+    delete a[key]; _flDraftPut(a); return;
+  }
+  _flDraftMem = { key: key, parts: JSON.parse(JSON.stringify(d.parts)) };
+  _flDraftReapply();
+  var first = Object.keys(FL_DRAFT_LABELS).filter(function(p){ return d.parts[p]; })[0];
+  if(first) _v6ShowSection(first);
+  showToast('Restored unsaved work from ' + tm + '.' + (d.parts.entry && d.parts.entry.photo ? '  Re-add the entry photo.' : '  Save it when ready.'));
+}
+function _flDraftReapply(){
+  var m = _flDraftMem;
+  if(!m || !dailyHeader || _flHeaderKey(dailyHeader) !== m.key) return;
+  var p = m.parts;
+  function setv(id, v){ var el = document.getElementById(id); if(el && v != null && v !== '') el.value = v; }
+  if(p.entry){
+    if(!_v6Val('work-desc') && !_v6Val('station')){
+      setv('entry-time', p.entry.time); setv('station', p.entry.station); setv('work-desc', p.entry.desc);
+      setv('gps-location', p.entry.gps); setv('entry-weather', p.entry.weather); setv('entry-temperature', p.entry.temp);
+    }
+  }
+  if(p.narrative != null) setv('daily-narrative', p.narrative);
+  if(p.conditions){
+    setv('weather', p.conditions.weather); setv('temperature', p.conditions.temperature);
+    var cf = document.getElementById('conditions-form-view'), cp = document.getElementById('conditions-posted-view');
+    if(cf) cf.style.display = 'block'; if(cp) cp.style.display = 'none';
+  }
+  if(p.equipment){
+    equipmentItems = p.equipment.items.map(function(x){ return Object.assign({}, x); });
+    var none = equipmentItems.some(function(e){ return e.name === 'None'; });
+    var cb = document.getElementById('equipment-none-check'); if(cb) cb.checked = none;
+    ['equipment-select','equipment-count','equipment-custom'].forEach(function(id){ var el = document.getElementById(id); if(el) el.disabled = none; });
+    _flResShowForm('equipment');
+    renderEquipmentList('equipment-list', equipmentItems);
+  }
+  if(p.workforce){
+    workforceItems = p.workforce.items.map(function(x){ return Object.assign({}, x); });
+    _wfSyncKey();
+    _wfExtra = (p.workforce.extra || []).slice(); _wfAddingSub = false;
+    var wnone = _wfIsNone();
+    var wcb = document.getElementById('workforce-none-check'); if(wcb) wcb.checked = wnone;
+    _wfOpen = wnone ? null : _wfPrime();
+    _flResShowForm('workforce');
+    _wfRender();
+  }
+  try{ v6Refresh(); }catch(e){}
+}
+function _flDraftClearPart(part){
+  if(_flDraftMem && _flDraftMem.parts) delete _flDraftMem.parts[part];
+  if(!dailyHeader) return;
+  var key = _flHeaderKey(dailyHeader), a = _flDraftAll();
+  if(a[key] && a[key].parts){
+    delete a[key].parts[part];
+    if(!Object.keys(a[key].parts).length) delete a[key];
+    _flDraftPut(a);
+  }
+}
+function _flDraftClearLabel(label){
+  var k = V6_BY_LABEL[label];
+  if(k && FL_DRAFT_LABELS[k]) _flDraftClearPart(k);
+}
+function _flDraftDiscard(){
+  _flDraftMem = null;
+  if(!dailyHeader) return;
+  var a = _flDraftAll(); delete a[_flHeaderKey(dailyHeader)]; _flDraftPut(a);
+}
+// The header can reload from the sheet after a restore; put the restored
+// parts back on top of it until they are saved.
+(function(){
+  var _orig = restoreHeader;
+  restoreHeader = function(h){ var r = _orig.apply(this, arguments); try{ _flDraftReapply(); }catch(e){} return r; };
+})();
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'hidden'){ _flDraftWrite(); return; }
+  // Back on screen: drop focus so a keyboard left up by the interruption can't
+  // leave the page zoomed or resized (touch devices only).
+  if(('ontouchstart' in window) && document.activeElement && document.activeElement !== document.body){
+    try{ document.activeElement.blur(); }catch(e){}
+  }
+});
+window.addEventListener('pagehide', _flDraftWrite);
+document.addEventListener('focusout', function(ev){
+  var id = ev.target && ev.target.id;
+  if(id === 'work-desc' || id === 'station' || id === 'daily-narrative') _flDraftWrite();
+}, true);
+
 var V6_SECS = {
   daytype:'daytype-section',
   conditions:'conditions-section', checklist:'checklist-section',
@@ -5751,12 +6274,17 @@ function v6SetOpen(k, on){
   var hd = el.querySelector('.sec-head');
   if(hd) hd.setAttribute('aria-expanded', on ? 'true' : 'false');
 }
-function v6Toggle(k){ v6SetOpen(k, !_v6Open[k]); v6Refresh(); }
+function v6Toggle(k){
+  if(_v6Open[k] && (k === 'workforce' || k === 'equipment') && !_resCloseOk(k)) return;
+  v6SetOpen(k, !_v6Open[k]); v6Refresh();
+}
 function v6CollapseAll(){ for(var k in V6_SECS) v6SetOpen(k, false); }
 function v6OpenByLabel(label){ var k = V6_BY_LABEL[label]; if(k) v6SetOpen(k, true); }
 // Runs after the save's own .then (which swaps the card to its saved view).
+var _v6SkipAutoClose = null;
 function v6AfterSave(label){
   var k = V6_BY_LABEL[label]; if(!k) return;
+  if(_v6SkipAutoClose === label){ _v6SkipAutoClose = null; return; }
   setTimeout(function(){
     v6SetOpen(k, false);
     v6Refresh();
@@ -5805,6 +6333,7 @@ function _v6Saved(k, h){
 // Screen differs from what was saved (same rule as _flSheetDrift: both sides set).
 function _v6Drift(k, h){
   h = h || dailyHeader; if(!h || _v6Locked()) return false;
+  if(k === 'workforce' || k === 'equipment') return h === dailyHeader && _resDirty(k);
   if(k === 'conditions'){
     var w = _v6Val('weather'), t = _v6Val('temperature');
     var hw = String(h.dailyWeather||'').trim(), ht = String(h.dailyTemperature||'').trim();
@@ -5878,6 +6407,7 @@ function _v6Set(el, prop, val){ if(el && el[prop] !== val) el[prop] = val; }
 
 function v6Refresh(){
   try{ _flFillNarrativeSummary(); }catch(e){}
+  try{ document.body.classList.toggle('v6-locked', !!_v6Locked()); }catch(e){}
   var h = dailyHeader;
   var pv = document.getElementById('header-posted-view');
   var posted = !!(h && h.project && h.date && pv && pv.style.display !== 'none');
@@ -5885,6 +6415,7 @@ function v6Refresh(){
   var key = posted ? _flHeaderKey(h) : '';
   if(key !== _v6LastKey){
     _v6LastKey = key; v6CollapseAll();
+    if(key) setTimeout(function(){ try{ _flDraftOffer(key); }catch(e){} }, 900);
     // A different report just loaded (posted, restored, switched): start at the
     // top so the Daily Header card is in view, not wherever the form left off.
     if(key){
@@ -6006,8 +6537,9 @@ function v6RefreshAll(){
   for(var k in V6_LABEL_OF){
     if(_v6Notice(k) === 'pending'){ showToast('Wait for the save to finish, then refresh.', true); return; }
   }
-  var unsaved = ['conditions','narrative'].some(function(k){ return _v6Drift(k); });
+  var unsaved = ['conditions','narrative','workforce','equipment'].some(function(k){ return _v6Drift(k); });
   if(unsaved && !confirm('You have unsaved changes on this phone.  Refreshing replaces them with what the sheet has.  Refresh anyway?')) return;
+  try{ _flDraftDiscard(); }catch(e){}
   var btn = document.getElementById('v6-refresh-btn');
   _v6Refreshing = true;
   if(btn){ btn.disabled = true; btn.innerHTML = '&#8635; Refreshing…'; }
@@ -6087,7 +6619,7 @@ init();
     <label style="font-size:12px; font-weight:bold; color:#333; display:block; margin-bottom:5px;">Inspector Name</label>
     <input id="p2-sign-name" type="text" autocomplete="name"
            style="width:100%; padding:10px 11px; border:1px solid #ccc; border-radius:5px;
-                  font-size:15px; margin:0 0 16px; box-sizing:border-box;" />
+                  font-size:16px; margin:0 0 16px; box-sizing:border-box;" />
     <div id="p2-sign-error"
          style="color:#c0392b; font-size:12px; margin:-8px 0 12px; display:none;"></div>
     <div style="display:flex; gap:10px; justify-content:flex-end;">
@@ -6540,5 +7072,34 @@ function flHomeDelSend(){
 }
 </script>
 
+
+<!-- Count popup (2026-12-15): add a trade / equipment, or change a count -->
+<div id="cp-overlay" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(13,27,42,0.55);" onclick="if(event.target===this)_cpCancel()">
+  <div id="cp-sheet" role="dialog" aria-modal="true" aria-labelledby="cp-title" style="position:fixed;left:0;right:0;bottom:0;margin:0 auto;max-width:520px;background:#fff;border-radius:18px 18px 0 0;padding:10px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(13,27,42,0.25);box-sizing:border-box;font-family:'Barlow',sans-serif;transition:transform 0.2s ease;">
+    <div id="cp-grab" style="padding:4px 0 10px;touch-action:none;cursor:grab;">
+      <div style="width:40px;height:4px;border-radius:2px;background:#d0d7de;margin:0 auto 10px;"></div>
+      <div id="cp-sub" style="font-size:13px;color:#5c6875;"></div>
+      <div id="cp-title" style="font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:#0d1b2a;line-height:1.15;"></div>
+    </div>
+    <div id="cp-name-wrap" style="display:none;margin-bottom:12px;">
+      <label for="cp-name" id="cp-name-label" style="display:block;font-size:14px;color:#44505c;margin-bottom:4px;text-transform:none;letter-spacing:0;font-weight:500;">Trade name</label>
+      <input type="text" id="cp-name" autocomplete="off" oninput="_cpSync()" style="width:100%;height:48px;box-sizing:border-box;padding:0 12px;font-size:16px;border:1px solid #d0d7de;border-radius:8px;background:#f8fafc;">
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+      <div id="cp-prompt" style="font-size:14px;color:#44505c;"></div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <button type="button" aria-label="One fewer" onclick="_cpStep(-1)" style="width:64px;height:64px;border:1px solid #c9d3de;border-radius:12px;background:#eef1f4;font-size:30px;color:#1b2d42;cursor:pointer;">&minus;</button>
+        <input type="text" id="cp-count" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Count" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,3);_cpSync()" onfocus="_cpFocus(true)" onblur="_cpFocus(false)" style="width:96px;height:64px;box-sizing:border-box;text-align:center;font-family:'Barlow',sans-serif;font-size:34px;font-weight:600;border:1.5px solid #1b2d42;border-radius:12px;color:#0d1b2a;background:#fff;">
+        <button type="button" aria-label="One more" onclick="_cpStep(1)" style="width:64px;height:64px;border:1px solid #c9d3de;border-radius:12px;background:#fff;font-size:30px;color:#1b2d42;cursor:pointer;">+</button>
+      </div>
+      <div id="cp-hint" style="font-size:13px;color:#5c6875;"></div>
+    </div>
+    <div id="cp-error" style="display:none;color:#9b1c2e;font-size:14px;text-align:center;margin-top:10px;"></div>
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      <button type="button" onclick="_cpCancel()" style="flex:1;font-family:'Barlow',sans-serif;font-size:16px;font-weight:600;color:#1b2d42;background:#fff;border:1.5px solid #c9d3de;border-radius:10px;height:52px;cursor:pointer;">Cancel</button>
+      <button type="button" id="cp-ok" onclick="_cpConfirm()" style="flex:2;font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;letter-spacing:0.5px;color:#fff;background:#9b1c2e;border:0;border-radius:10px;height:52px;cursor:pointer;"></button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
